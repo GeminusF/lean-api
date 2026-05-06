@@ -1,0 +1,9 @@
+services:
+  lean-api:
+    build: .                        # Build from the Dockerfile in this folder
+    container_name: lean-api
+    ports:
+      - "8000:8000"                 # host_port:container_port
+    volumes:
+      - ./db.json:/app/db.json      # db.json is shared — changes persist on your machine
+    restart: unless-stopped
